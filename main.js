@@ -72,7 +72,7 @@ document.querySelectorAll('.car').forEach((car) => {
     const x = track.scrollLeft + 24;
     let i = slides.findIndex((s) => s.offsetLeft + s.offsetWidth / 2 > x);
     if (next.disabled) i = slides.length - 1;
-    count.textContent = `${Math.max(i, 0) + 1} / ${slides.length}${i <= 0 ? ` · ${T.swipe}` : ''}`;
+    count.textContent = `${Math.max(i, 0) + 1} / ${slides.length}${i <= 0 ? ` | ${T.swipe}` : ''}`;
   };
   prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
   next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));

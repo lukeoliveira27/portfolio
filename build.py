@@ -171,7 +171,7 @@ CASES = [
     {
         "slug": "flowboard",
         "theme": "flow",
-        "client": ("Produto autoral · 2026", "Personal product · 2026"),
+        "client": ("Produto autoral | 2026", "Personal product | 2026"),
         "title": "FlowBoard",
         "summary": (
             "Plataforma de gestão de demandas que eu idealizei, desenhei e programei. Nasceu quando eu fiquei mais "
@@ -187,7 +187,7 @@ CASES = [
         "role": ("Ideia, produto, UX/UI, marca e desenvolvimento", "Concept, product, UX/UI, brand and development"),
         "deliv": ("App web e celular, site, portal de chamados, design system, e-mails do sistema",
                   "Web and mobile app, website, request portal, design system, system emails"),
-        "tools": "Figma · React · TypeScript · Replit",
+        "tools": "Figma | React | TypeScript | Replit",
         "cover": ("fb-kanban.webp", ("Board do FlowBoard em kanban", "FlowBoard board in kanban view")),
         "challenge": [
             ("Quem trabalha com criação e comunicação recebe pedido de todo lado: e-mail, mensagem e conversa de corredor. "
@@ -252,7 +252,7 @@ CASES = [
     {
         "slug": "board-circle",
         "theme": "board",
-        "client": ("Talenses Executive × FTI Consulting · 2026", "Talenses Executive × FTI Consulting · 2026"),
+        "client": ("Talenses Executive × FTI Consulting | 2026", "Talenses Executive × FTI Consulting | 2026"),
         "title": "Board Circle",
         "summary": (
             "Identidade visual completa para o Board Circle, iniciativa de governança e conselhos. Criei a marca e "
@@ -264,7 +264,7 @@ CASES = [
         "role": ("Identidade visual, design editorial e peças do evento", "Visual identity, editorial design and event pieces"),
         "deliv": ("Marca, book digital e impresso, convite, save the date, papelaria, loop de telão e posts",
                   "Brand, digital and print book, invitation, save the date, stationery, screen loop and posts"),
-        "tools": "Illustrator · InDesign · Photoshop · After Effects",
+        "tools": "Illustrator | InDesign | Photoshop | After Effects",
         "cover": ("bc-convite.webp", ("Convite do Board Circle Experience", "Board Circle Experience invitation")),
         "challenge": [
             ("A Talenses Executive e a FTI Consulting queriam lançar uma iniciativa para conselheiros e executivos de alto "
@@ -328,7 +328,7 @@ CASES = [
     {
         "slug": "summer-job-moove",
         "theme": "moove",
-        "client": ("Mappit × Moove · 2026", "Mappit × Moove · 2026"),
+        "client": ("Mappit × Moove | 2026", "Mappit × Moove | 2026"),
         "title": "Summer Job Moove",
         "summary": (
             "Landing page bilíngue (PT/EN) para o programa de férias da Moove, voltado a brasileiros que estudam no exterior. "
@@ -340,7 +340,7 @@ CASES = [
         "role": ("Design, desenvolvimento, SEO e kit de lançamento", "Design, development, SEO and launch kit"),
         "deliv": ("Landing page PT/EN, 2 e-mails, peças de feed, stories e horizontal, motion em 3 formatos",
                   "PT/EN landing page, 2 emails, feed, stories and landscape pieces, motion in 3 formats"),
-        "tools": "Figma · HTML/CSS/JS · Replit · After Effects",
+        "tools": "Figma | HTML/CSS/JS | Replit | After Effects",
         "cover": ("moove-lp-topo.webp", ("Topo da landing page no computador", "Landing page hero on desktop")),
         "challenge": [
             ("A Moove, uma das maiores empresas de lubrificantes da América do Sul, queria atrair estudantes brasileiros "
@@ -406,7 +406,7 @@ CASES = [
     {
         "slug": "panorama-mulheres",
         "theme": "panorama",
-        "client": ("Instituto Talenses Group × Insper · 2025–2026", "Instituto Talenses Group × Insper · 2025–2026"),
+        "client": ("Instituto Talenses Group × Insper | 2025–2026", "Instituto Talenses Group × Insper | 2025–2026"),
         "title": "Panorama Mulheres",
         "summary": (
             "Site da pesquisa que acompanha a liderança feminina no Brasil desde 2017. Organizei dados, insights e as edições "
@@ -418,7 +418,7 @@ CASES = [
         "role": ("Web design, design system e campanha", "Web design, design system and campaign"),
         "deliv": ("Site institucional, página de insights, linha do tempo das edições, design system, banner e posts",
                   "Website, insights page, editions timeline, design system, banner and posts"),
-        "tools": "Figma · Photoshop · Illustrator",
+        "tools": "Figma | Photoshop | Illustrator",
         "cover": ("pm-site-old.webp", ("Topo do site Panorama Mulheres", "Panorama Mulheres website hero")),
         "challenge": [
             ("O Panorama Mulheres é uma pesquisa do Instituto Talenses Group com o Núcleo de Estudos de Gênero do Insper. "
@@ -491,7 +491,7 @@ FB_STUDY = {
              "origin, research, design decisions, testing and what I learned along the way."),
     "role": ("Ideia, pesquisa, UX/UI, design system e desenvolvimento", "Concept, research, UX/UI, design system and development"),
     "period": ("2026, em evolução contínua", "2026, continuously evolving"),
-    "tools": "Figma · Maze · React · TypeScript · Replit",
+    "tools": "Figma | Maze | React | TypeScript | Replit",
     "origin": [
         ("O FlowBoard não nasceu de uma pesquisa de mercado. Surgiu num momento de mudança na minha carreira: eu estava "
          "ficando mais sênior e passei a precisar organizar, eu mesmo, os meus prazos e as minhas demandas. Só que eu não "
@@ -711,7 +711,7 @@ TOOL_ICONS = {"Figma": "figma", "Maze": "maze", "React": "react", "TypeScript": 
 def tools_list(p, text):
     """Lista de ferramentas com o logo de cada uma antes do nome."""
     items = []
-    for t in text.split(" · "):
+    for t in text.split(" | "):
         ico = TOOL_ICONS.get(t)
         mark = f'<i class="ico" style="-webkit-mask-image:url({p}assets/icons/{ico}.svg);mask-image:url({p}assets/icons/{ico}.svg)" aria-hidden="true"></i>' if ico else ""
         items.append(f"<li>{mark}{e(t)}</li>")
@@ -767,7 +767,7 @@ def fb_study_page():
     t_head, t_last = e(s["statement"]).rsplit(" ", 1)
     title_html = f'{t_head} <em class="study-mark">{t_last[:-1]}</em>{t_last[-1]}'
 
-    out = head(p, L(("FlowBoard: estudo de caso · Lucas Oliveira", "FlowBoard: case study · Lucas Oliveira")),
+    out = head(p, L(("FlowBoard: estudo de caso | Lucas Oliveira", "FlowBoard: case study | Lucas Oliveira")),
                L(s["lead"])[:155], path, alt_path)
     out += f"""
 <body class="page-case page-case--flow page-study">
@@ -778,7 +778,7 @@ def fb_study_page():
     <a class="ch__back" href="{home}#trabalhos">← {e(UI['back'])}</a>
     <div class="study-hero__grid">
       <div class="study-hero__text">
-        <p class="eyebrow">{e(('FlowBoard · Estudo de caso', 'FlowBoard · Case study'))}</p>
+        <p class="eyebrow">{e(('FlowBoard | Estudo de caso', 'FlowBoard | Case study'))}</p>
         <h1 class="ch__title ch__title--long">{title_html}</h1>
         <p class="ch__lead">{e(s['lead'])}</p>
       </div>
@@ -1069,9 +1069,9 @@ def home():
           </a>""" for vid, n, t in CTALKS_EPS)
 
     more = [
-        ("samsung.webp", ("Estágio Samsung 2026", "Samsung Internship 2026"), ("Landing page · Mappit", "Landing page · Mappit"), None),
-        ("livemode.webp", ("LiveMode Global Experience", "LiveMode Global Experience"), ("Landing page · Copa do Mundo 2026", "Landing page · 2026 World Cup"), None),
-        ("ubs.webp", ("Trainee UBS Brasil 2026", "UBS Brazil Trainee 2026"), ("Landing page · Mappit", "Landing page · Mappit"), None),
+        ("samsung.webp", ("Estágio Samsung 2026", "Samsung Internship 2026"), ("Landing page | Mappit", "Landing page | Mappit"), None),
+        ("livemode.webp", ("LiveMode Global Experience", "LiveMode Global Experience"), ("Landing page | Copa do Mundo 2026", "Landing page | 2026 World Cup"), None),
+        ("ubs.webp", ("Trainee UBS Brasil 2026", "UBS Brazil Trainee 2026"), ("Landing page | Mappit", "Landing page | Mappit"), None),
         ("tg-site.webp", ("Talenses Group", "Talenses Group"), ("Site institucional", "Corporate website"), "https://talensesgroup.com/"),
     ]
     more_html = ""
@@ -1084,7 +1084,7 @@ def home():
       </article>"""
 
     tl = "".join(f"""
-          <li><span class="tl__when">{a}–{L(b)}</span><div><b>{e(r)}</b> · {co}<p>{e(d)}</p></div></li>"""
+          <li><span class="tl__when">{a}–{L(b)}</span><div><b>{e(r)}</b> | {co}<p>{e(d)}</p></div></li>"""
                  for a, b, r, co, d in TIMELINE)
 
     testimonials = ""
@@ -1102,7 +1102,7 @@ def home():
     cv = f"{p}assets/{L(UI['cv_file'])}"
     path = "" if LANG == "pt" else "en/"
     alt = "en/" if LANG == "pt" else ""
-    out = head(p, "Lucas Oliveira · Creative Analyst & UI/UX Designer",
+    out = head(p, "Lucas Oliveira | Creative Analyst & UI/UX Designer",
                L(("Lucas Oliveira, Creative Analyst e UI/UX Designer em São Paulo. Identidade visual, sites, landing pages, produto e motion.",
                   "Lucas Oliveira, Creative Analyst and UI/UX Designer in São Paulo. Visual identity, websites, landing pages, product and motion.")),
                path, alt)
@@ -1145,7 +1145,7 @@ def home():
         <h2 class="section__title">{e(('Motion e vídeo', 'Motion and video'))}</h2>
         <div class="tabs" role="tablist" aria-label="{e(('Motion e podcast', 'Motion and podcast'))}">
           <button type="button" role="tab" id="tab-motion" aria-controls="panel-motion" aria-selected="true">Motion</button>
-          <button type="button" role="tab" id="tab-pod" aria-controls="panel-pod" aria-selected="false" tabindex="-1">Podcast · C-Talks</button>
+          <button type="button" role="tab" id="tab-pod" aria-controls="panel-pod" aria-selected="false" tabindex="-1">Podcast | C-Talks</button>
         </div>
       </header>
 
@@ -1153,7 +1153,7 @@ def home():
         <div class="mgrid">
           <figure class="showreel">
             {video(p, 'showreel', ('Showreel de motion 2026', 'Motion showreel 2026'))}
-            <figcaption><b>Showreel 2026</b> {e(('Summer Job Moove e Board Circle · 30s', 'Summer Job Moove and Board Circle · 30s'))}</figcaption>
+            <figcaption><b>Showreel 2026</b> {e(('Summer Job Moove e Board Circle | 30s', 'Summer Job Moove and Board Circle | 30s'))}</figcaption>
           </figure>{reel_html}
           <figure class="m-gif">
             {img(p, 'exame-retangulo.gif', ('Banner animado para a Exame', 'Animated banner for Exame'))}
@@ -1266,7 +1266,7 @@ def case_page(idx):
     path = ("" if LANG == "pt" else "en/") + f"cases/{c['slug']}.html"
     alt_path = ("en/" if LANG == "pt" else "") + f"cases/{c['slug']}.html"
 
-    out = head(p, f"{c['title']} · Lucas Oliveira", L(c["summary"])[:155], path, alt_path)
+    out = head(p, f"{c['title']} | Lucas Oliveira", L(c["summary"])[:155], path, alt_path)
     out += f"""
 <body class="page-case page-case--{c['theme']}">
 {nav(p, home).replace('{LANG_SWITCH}', ('../en/cases/' if LANG == 'pt' else '../../cases/') + c['slug'] + '.html')}
@@ -1325,11 +1325,11 @@ def case_page(idx):
 
 def cv_page():
     exp = "".join(f"""
-    <div class="cv-job"><div class="cv-when">{a}–{L(b)}</div><div><b>{e(r)}</b> · {co}<p>{e(d)}</p></div></div>""" for a, b, r, co, d in TIMELINE)
+    <div class="cv-job"><div class="cv-when">{a}–{L(b)}</div><div><b>{e(r)}</b> | {co}<p>{e(d)}</p></div></div>""" for a, b, r, co, d in TIMELINE)
     projects = "".join(f"<li><b>{c['title']}</b>: {e(c['role'])}.</li>" for c in CASES)
     return f"""<!doctype html>
 <html lang="{'pt-BR' if LANG == 'pt' else 'en'}"><head><meta charset="utf-8">
-<title>{e(('Currículo', 'Résumé'))} · Lucas Oliveira</title>
+<title>{e(('Currículo', 'Résumé'))} | Lucas Oliveira</title>
 <style>
 @page {{ size: A4; margin: 16mm 16mm; }}
 body {{ font: 10.5pt/1.45 "Inter Tight", -apple-system, Helvetica, sans-serif; color: #17150f; margin: 0; }}
@@ -1348,7 +1348,7 @@ ul {{ margin: 0; padding-left: 14pt; }} li {{ margin-bottom: 3pt; }}
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
 </head><body>
 <h1>Lucas Oliveira</h1>
-<p class="sub">{e(('Creative Analyst & UI/UX Designer · São Paulo', 'Creative Analyst & UI/UX Designer · São Paulo, Brazil'))}</p>
+<p class="sub">{e(('Creative Analyst & UI/UX Designer | São Paulo', 'Creative Analyst & UI/UX Designer | São Paulo, Brazil'))}</p>
 <div class="contact"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{SITE}/{'' if LANG == 'pt' else 'en/'}">{SITE.replace('https://', '')}{'' if LANG == 'pt' else '/en'}</a><a href="{LINKEDIN}">linkedin.com/in/lucasantosoliveira</a><a href="{BEHANCE}">behance.net/lucasoliveira107</a></div>
 
 <h2>{e(('Resumo', 'Summary'))}</h2>
@@ -1361,8 +1361,8 @@ ul {{ margin: 0; padding-left: 14pt; }} li {{ margin-bottom: 3pt; }}
 <ul>{projects}</ul>
 
 <div class="cols">
-  <div><h2>{e(('Competências', 'Skills'))}</h2><p>{e(('Identidade visual · Editorial e impressos · Web design e landing pages · UI, produto e design systems · Motion e edição de vídeo · Social media', 'Visual identity · Editorial and print · Web design and landing pages · UI, product and design systems · Motion and video editing · Social media'))}</p></div>
-  <div><h2>{e(('Ferramentas', 'Tools'))}</h2><p>Figma · Photoshop · Illustrator · InDesign · After Effects · Premiere · Lightroom · HTML/CSS/JS · React · Replit · {e(('Automação de processos com IA', 'AI process automation'))}</p></div>
+  <div><h2>{e(('Competências', 'Skills'))}</h2><p>{e(('Identidade visual | Editorial e impressos | Web design e landing pages | UI, produto e design systems | Motion e edição de vídeo | Social media', 'Visual identity | Editorial and print | Web design and landing pages | UI, product and design systems | Motion and video editing | Social media'))}</p></div>
+  <div><h2>{e(('Ferramentas', 'Tools'))}</h2><p>Figma | Photoshop | Illustrator | InDesign | After Effects | Premiere | Lightroom | HTML/CSS/JS | React | Replit | {e(('Automação de processos com IA', 'AI process automation'))}</p></div>
 </div>
 
 <h2>{e(('Formação', 'Education'))}</h2>

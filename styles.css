@@ -395,7 +395,8 @@ em { font-style: italic; }
 .cs__body { max-width: 68ch; }
 .cs__body p { margin: 0 0 18px; font-size: clamp(17px, 1.35vw, 19px); }
 .cs__body--wide { max-width: none; }
-@media (max-width: 860px) { .cs { grid-template-columns: 1fr; } .cs__h { position: static; } }
+.cs__body + .cs__body { grid-column: 2; margin-top: clamp(-48px, -3vw, -12px); }
+@media (max-width: 860px) { .cs { grid-template-columns: 1fr; } .cs__h { position: static; } .cs__body + .cs__body { grid-column: 1; } }
 
 .step { margin-bottom: clamp(56px, 7vw, 96px); }
 .step__text { max-width: 68ch; margin-bottom: 28px; }
@@ -724,6 +725,7 @@ em { font-style: italic; }
   --accent: #f08b4c; --highlight: #cfe0ec; --case: #26323b;
   font-family: var(--sans);
 }
+.page-case--flow main > :not(.next, .cs-result, .fbcta) { color: var(--ink); }
 .page-case--flow main > :not(.next) :is(.ch__title, .cs__h, .step__t, .facts b, .study-stats b, .who-card b, .study-learn b, .study-list--learn b, .learn-n, .step__n),
 .fbcta__title { font-weight: 700; letter-spacing: -.03em; }
 .page-case--flow main > :not(.next) :is(.study-pull blockquote, .quote blockquote) { font-weight: 600; letter-spacing: -.02em; }
