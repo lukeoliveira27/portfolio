@@ -714,3 +714,28 @@ em { font-style: italic; }
 .study-next li i { flex: none; width: 18px; height: 18px; border: 1.5px solid #b9b1a2; border-radius: 5px; }
 .study-next .hand { position: absolute; right: -8px; bottom: -34px; margin: 0 !important; font-size: 24px !important; color: var(--accent); transform: rotate(-4deg); }
 @media (max-width: 900px) { .study-learn { grid-template-columns: 1fr; } .study-next .hand { right: 8px; } }
+
+/* ---------- FlowBoard: as páginas do produto usam a identidade do brand book (Poppins e paleta grafite, bege, azul-céu e laranja) ---------- */
+/* O menu, o rodapé e o "Próximo case" continuam com a identidade do portfólio. */
+.page-case--flow main > :not(.next), .fbcta {
+  --serif: "Poppins", system-ui, sans-serif;
+  --sans: "Poppins", system-ui, sans-serif;
+  --ink: #26323b; --ink-2: #5c6770; --line: #dcd9d1; --paper-2: #ecebe6;
+  --accent: #f08b4c; --highlight: #cfe0ec; --case: #26323b;
+  font-family: var(--sans);
+}
+.page-case--flow main > :not(.next) :is(.ch__title, .cs__h, .step__t, .facts b, .study-stats b, .who-card b, .study-learn b, .study-list--learn b, .learn-n, .step__n),
+.fbcta__title { font-weight: 700; letter-spacing: -.03em; }
+.page-case--flow main > :not(.next) :is(.study-pull blockquote, .quote blockquote) { font-weight: 600; letter-spacing: -.02em; }
+.page-case--flow .ch__title { font-size: clamp(46px, 7.2vw, 108px); line-height: 1; }
+.page-case--flow .cs__h { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; }
+.page-case--flow .step__t { font-size: clamp(22px, 2vw, 28px); }
+.page-case--flow .facts b { font-size: clamp(38px, 4.2vw, 58px); }
+.page-case--flow .study-stats b { font-size: clamp(38px, 4.2vw, 54px); }
+.page-case--flow :is(.who-card b, .study-learn b, .study-list--learn b) { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; }
+.page-case--flow .study-pull blockquote { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15; }
+.page-case--flow .study-proc li::before { font-weight: 700; font-size: 20px; }
+.page-case--flow .learn-n { font-size: 36px; }
+.fbcta__title { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.05; }
+.page-case--flow .ch__title--long { font-size: clamp(34px, 5vw, 72px); line-height: 1.05; }
+.page-case--flow .study-hero .ch__title--long { font-size: clamp(34px, 3.6vw, 54px); }

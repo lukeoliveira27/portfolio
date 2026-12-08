@@ -115,7 +115,7 @@ def head(prefix, title, desc, canonical_path, alt_path):
 <link rel="icon" href="{prefix}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=Caveat:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{prefix}styles.css">
 {gc}
 </head>"""
@@ -654,6 +654,24 @@ FB_STUDY = {
         ("two", "fb-kanban-dark.webp", ("Board no modo escuro", "Board in dark mode"), None),
         ("phone", "fb-mob-board.webp", ("Board no celular", "Board on mobile"), None),
     ],
+    "brand": [
+        ("O FlowBoard também precisava de uma cara. O símbolo é uma onda contínua, a demanda que entra, anda e sai, "
+         "num degradê que vai do azul-céu do pedido ao laranja da entrega. O nome brinca com o endereço: dito rápido, "
+         "useflowboard soa como useful, útil, e a chamada do site fecha o jogo com “Use FlowBoard nos seus dias úteis”.",
+         "FlowBoard also needed a face. The symbol is one continuous wave, a request that comes in, moves and goes out, "
+         "in a gradient from the sky blue of the request to the orange of delivery. The name plays with the address: said "
+         "fast, useflowboard sounds like useful, and the site's call to action closes the joke in Portuguese, where “dias "
+         "úteis” means working days."),
+        ("Reuni tudo num brand book de 34 slides no Figma: essência e público, logo e movimento, cor, tipografia, voz e "
+         "tom, iconografia, aplicações e acessibilidade. A apresentação usa a linguagem do próprio produto, com menu "
+         "lateral, cartões, etiquetas de status e barra de progresso, e cada slide entra animado.",
+         "I put it all into a 34-slide brand book in Figma: essence and audience, logo and motion, colour, type, voice and "
+         "tone, iconography, applications and accessibility. The deck speaks the product's own language, with a sidebar, "
+         "cards, status tags and a progress bar, and every slide animates in."),
+    ],
+    "brand_figs": [("third", "fb-bb-nome.webp", ("O nome: dito rápido, useflowboard soa como useful", "The name: said fast, useflowboard sounds like useful")),
+                   ("third", "fb-bb-paleta.webp", ("Paleta, com a largura de cada faixa na proporção de uso", "Palette, each stripe as wide as its share of use")),
+                   ("third", "fb-bb-versoes.webp", ("Versões do logo, do fundo claro ao ícone do app", "Logo versions, from light backgrounds to the app icon"))],
     "learn": [
         (("A pesquisa corrigiu a minha hipótese.", "The research corrected my hypothesis."),
          ("Eu achava que o problema principal era distração. As respostas apontaram espera. Isso virou a próxima melhoria "
@@ -833,6 +851,14 @@ def fb_study_page():
   <section class="wrap cs">
     <h2 class="cs__h">{e(('Telas', 'Screens'))}</h2>
     <div class="cs__body cs__body--wide"><div class="cf-grid">{gallery}</div></div>
+  </section>
+
+  <section class="wrap cs">
+    <h2 class="cs__h">{e(('A marca', 'The brand'))}</h2>
+    <div class="cs__body">{paras(s['brand'])}
+      <figure class="fbm fbm--origin fbm--brand">{video(p, 'fb-marca', ('Animação da assinatura do FlowBoard: a onda se desenha da esquerda para a direita, um brilho percorre o traço e o nome aparece do desfocado ao nítido', 'FlowBoard signature animation: the wave draws itself from left to right, a glint runs along the line and the name comes into focus'), ' width="1936" height="1152"')}</figure>
+    </div>
+    <div class="cs__body cs__body--wide"><div class="cf-grid">{''.join(fig(p, k, src, a) for k, src, a in s['brand_figs'])}</div></div>
   </section>
 
   <section class="wrap cs">
